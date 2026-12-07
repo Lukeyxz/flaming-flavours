@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://flaming-flavour-edmonton.netlify.app/sitemap.xml
