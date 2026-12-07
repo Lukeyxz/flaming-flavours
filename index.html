@@ -39,6 +39,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   min-height:100vh;position:relative;
   box-shadow:0 0 60px rgba(0,0,0,0.55);
 }
+html,body{overflow-x:hidden}
+@media (max-width:560px){
+  body{background:var(--canvas)}
+  .app{width:100%;max-width:none;margin:0;box-shadow:none}
+}
 /* ---------- Top bar ---------- */
 .topbar{
   position:sticky;top:0;z-index:60;height:56px;
@@ -456,10 +461,10 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
     </div>
     <div class="shop-info">
       <div class="nm">Flaming Flavours</div>
-      <div class="ad">2 North Square, Edmonton Green Shopping Centre,<br>London N9 0HW<br>0203 345 6850</div>
+      <div class="ad">2 North Square, Edmonton Green Shopping Centre,<br>London N9 0HW<br>0203 345 6850<br>Open daily 9:00 AM – 10:00 PM · ★ 4.8 on Google</div>
       <div class="shop-actions">
         <a class="call" href="tel:+442033456850">Call the Shop</a>
-        <a class="dir" href="https://www.google.com/maps/search/?api=1&query=Flaming+Flavours+Edmonton+Green+London+N9+0HW" target="_blank" rel="noopener">Get Directions</a>
+        <a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=Flaming+Flavours%2C+2+North+Square%2C+Edmonton+Green+Shopping+Centre%2C+London+N9+0HW" target="_blank" rel="noopener">Get Directions</a>
       </div>
     </div>
   </section>
@@ -550,7 +555,7 @@ var MENU = [
   {n:"Chicken Strip Wrap", p:5.49, d:""},
   {n:"Chicken Peri Peri Wrap", p:5.99, d:""}
 ]},
-{id:"kebabs", name:"Kebabs", img:"", sub:"", items:[
+{id:"kebabs", name:"Kebabs", img:"img/kebab-plate.jpg", sub:"", items:[
   {n:"Chicken Doner with Chips", p:8.99, d:""},
   {n:"Chicken Doner with Rice and Salad", p:8.99, d:""},
   {n:"Chicken Doner in Sandwich", p:7.49, d:"Pitha bread"},
@@ -560,7 +565,7 @@ var MENU = [
   {n:"Flaming Flavor's Chicken Doner with Chips", p:10.49, d:""},
   {n:"Flaming Flavor's Lamb Doner with Chips", p:10.49, d:""}
 ]},
-{id:"family", name:"Family Meals", img:"", sub:"Built for the whole table", items:[
+{id:"family", name:"Family Meals", img:"img/family-platter.jpg", sub:"Built for the whole table", items:[
   {n:"20 Wings, 4 Chips & 1 Bottle of Drink", p:19.99, d:""},
   {n:"3 Peri Peri Burgers, 6 Peri Wings, 3 Chips & 1 Bottle", p:26.99, d:""},
   {n:"6 Pcs Fried Chicken, 12 Hot Wings, 4 Chips & 1 Bottle", p:26.99, d:""},
@@ -720,7 +725,10 @@ MENU.forEach(function(c){
     : '<span class="fdot"><i></i></span>') + "<span>" + esc(c.name) + "</span>";
   pill.addEventListener("click", function(){
     var el = document.getElementById("sec-" + c.id);
-    if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    if(el){
+      var y = el.getBoundingClientRect().top + window.scrollY - 108;
+      window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+    }
   });
   railEl.appendChild(pill);
 });
@@ -857,7 +865,11 @@ var spy = new IntersectionObserver(function(entries){
       document.querySelectorAll(".pill").forEach(function(p){
         var on = p.dataset.target === id;
         p.classList.toggle("active", on);
-        if(on) p.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+        if(on){
+          var rail = document.getElementById("rail");
+          var target = p.offsetLeft - (rail.clientWidth - p.offsetWidth) / 2;
+          rail.scrollTo({left: Math.max(0, target), behavior: "smooth"});
+        }
       });
     }
   });
@@ -1198,7 +1210,7 @@ function placeOrder(name){
     '<div class="stage"><div class="pt"></div><div class="sl">Packing</div></div>' +
     '<div class="stage"><div class="pt"></div><div class="sl">' + (mode === "collection" ? "Ready for Pickup" : "Out for Delivery") + "</div></div>" +
     "</div>" +
-    '<a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Flaming+Flavours+Edmonton+Green+London+N9+0HW" target="_blank" rel="noopener">Directions to Edmonton Green</a>' +
+    '<a class="btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Flaming+Flavours%2C+2+North+Square%2C+Edmonton+Green+Shopping+Centre%2C+London+N9+0HW" target="_blank" rel="noopener">Directions to Edmonton Green</a>' +
     '<button class="btn-ghost" type="button" id="confirmDone">Done</button></div>';
   openSheet(html, null);
   var stages = sheetScroll.querySelectorAll("#tracker .stage");
