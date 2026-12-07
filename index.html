@@ -431,6 +431,12 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
   .toggle button{padding:0 9px;font-size:11.5px}
 }
 .sheet .sheet-x{top:10px;right:12px;z-index:6}
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(5,5,6,0.97);display:none;align-items:center;justify-content:center}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lightbox .close-x{top:14px;right:14px;z-index:2}
+.shop-grid img{cursor:pointer}
+.sheet .ph-head img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -513,6 +519,12 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
   <span class="lbl">View Order</span>
   <span class="tot" id="cartTotal">£0.00</span>
 </button>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" src="" alt="Photo enlarged">
+  <button class="close-x" type="button" id="lightboxClose" aria-label="Close">✕</button>
+</div>
 
 <!-- Sheet -->
 <div class="scrim" id="scrim"></div>
@@ -962,6 +974,24 @@ function closeSheet(){
 scrimEl.addEventListener("click", closeSheet);
 document.getElementById("sheetClose").addEventListener("click", closeSheet);
 
+/* ================= LIGHTBOX ================= */
+var lightboxEl = document.getElementById("lightbox");
+var lightboxImg = document.getElementById("lightboxImg");
+function openLightbox(src){
+  lightboxImg.src = src;
+  lightboxEl.classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox(){
+  lightboxEl.classList.remove("on");
+  lightboxImg.src = "";
+  if(!sheetEl.classList.contains("on")) document.body.style.overflow = "";
+}
+lightboxEl.addEventListener("click", closeLightbox);
+document.querySelectorAll(".shop-grid img").forEach(function(im){
+  im.addEventListener("click", function(){ openLightbox(im.getAttribute("src")); });
+});
+
 /* ================= CUSTOMIZER ================= */
 var cz = null; /* working config */
 var czReturnToCart = false;
@@ -1044,6 +1074,8 @@ function openCustomizer(name, editLine){
   openSheet(html, foot);
   wireCustomizer();
   syncCustomizer();
+  var phImg = sheetScroll.querySelector(".ph-head img");
+  if(phImg) phImg.addEventListener("click", function(){ openLightbox(it.img); });
 }
 
 function syncCustomizer(){
