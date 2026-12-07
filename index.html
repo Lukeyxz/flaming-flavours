@@ -40,9 +40,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   box-shadow:0 0 60px rgba(0,0,0,0.55);
 }
 html,body{overflow-x:hidden}
-@media (max-width:560px){
+@media (max-width:860px){
   body{background:var(--canvas)}
   .app{width:100%;max-width:none;margin:0;box-shadow:none}
+  .sheet{width:100%}
 }
 /* ---------- Top bar ---------- */
 .topbar{
@@ -419,6 +420,9 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
 .sheet-title{
   font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;
   letter-spacing:0.03em;text-transform:uppercase;margin-top:10px;
+}
+@media (max-width:860px){
+  .sheet{width:100%}
 }
 </style>
 </head>
