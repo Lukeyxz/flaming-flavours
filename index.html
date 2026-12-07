@@ -430,6 +430,21 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
   .brand .wordmark{font-size:16px}
   .toggle button{padding:0 9px;font-size:11.5px}
 }
+@media (max-width:400px){
+  .topbar{gap:6px;padding:0 8px}
+  .topbar .logo{width:27px;height:27px}
+  .brand .wordmark{font-size:13.5px;letter-spacing:0.02em}
+  .brand .status{font-size:10px}
+  .toggle button{padding:0 7px;font-size:11px}
+}
+html{background:#0C0C0E}
+button{touch-action:manipulation}
+.sheet .scroll{overscroll-behavior:contain}
+.cartbar{bottom:max(16px, env(safe-area-inset-bottom))}
+.hero .kicker{text-shadow:0 1px 12px rgba(0,0,0,0.6)}
+.shop-grid .a{object-position:50% 82%}
+.free-note.nudge{background:var(--surface2);color:var(--muted)}
+.tot-row .v,.add-order .p,.fym-card .p,.sig-card .pr,.shake-card .pr,.cline .lp{font-variant-numeric:tabular-nums}
 .sheet .sheet-x{top:10px;right:12px;z-index:6}
 .lightbox{position:fixed;inset:0;z-index:120;background:rgba(5,5,6,0.97);display:none;align-items:center;justify-content:center}
 .lightbox.on{display:flex}
@@ -498,7 +513,7 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
     </div>
     <div class="shop-info">
       <div class="nm">Flaming Flavours</div>
-      <div class="ad">2 North Square, Edmonton Green Shopping Centre,<br>London N9 0HW<br>0203 345 6850<br>Open daily 9:00 AM – 10:00 PM · ★ 4.8 on Google</div>
+      <div class="ad">2 North Square, Edmonton Green Shopping Centre,<br>London N9 0HW<br><a href="tel:+442033456850" style="color:inherit;text-decoration:none">0203 345 6850</a><br>Open daily 9:00 AM – 10:00 PM · ★ 4.8 on Google</div>
       <div class="shop-actions">
         <a class="call" href="tel:+442033456850">Call the Shop</a>
         <a class="dir" href="https://www.google.com/maps/dir/?api=1&destination=Flaming+Flavours%2C+2+North+Square%2C+Edmonton+Green+Shopping+Centre%2C+London+N9+0HW" target="_blank" rel="noopener">Get Directions</a>
@@ -563,8 +578,8 @@ var MENU = [
   {n:"Quarter Peri Peri Chicken", p:3.99, d:"One part, flame-grilled and basted to order", img:"img/peri-plate.jpg"},
   {n:"Peri Peri Boneless Chicken", p:9.99, d:"With spicy rice and mix salad", img:"img/peri-charred.jpg"},
   {n:"3 Pcs Lamb Chops", p:9.99, d:"With mix garnish rice and salad"},
-  {n:"6 Peri Peri Wings", p:4.49, d:"", img:"img/chicken-fries-box.jpg"},
-  {n:"12 Peri Peri Wings", p:7.99, d:"", img:"img/chicken-fries-box.jpg"},
+  {n:"6 Peri Peri Wings", p:4.49, d:"", img:"img/wings-plate.jpg"},
+  {n:"12 Peri Peri Wings", p:7.99, d:"", img:"img/wings-plate.jpg"},
   {n:"6 Peri Peri Buffalo Wings", p:7.49, d:""}
 ]},
 {id:"special", name:"Special Burgers", img:"img/burger-loaded.jpg", sub:"Smashed patties, house sauces", items:[
@@ -577,8 +592,8 @@ var MENU = [
   {n:"Flaming Flavor Special Beef Burger", p:7.49, d:"Lettuce, tomato, cheese, turkey bacon, gherkins, fried onion, flaming flavour sauce", img:"img/burger-studio.jpg"},
   {n:"“Oh My Cod” Fish Burger", p:5.99, d:"Deep fried cod fillet, cheese, fresh lettuce, red onions, tartar sauce"},
   {n:"Jungle Burger", p:4.99, d:"Veggie burger — deep fried vegetable pattie, spicy cheese, lettuce, tomatoes, red onions, gherkins, house special sauce"},
-  {n:"Chicken Fillet Burger", p:4.99, d:"Marinated chicken fillet, coated and deep fried, fresh lettuce, sauce and cheese", img:"img/burger-studio.jpg"},
-  {n:"Peri Peri Chicken Burger", p:5.49, d:"Lettuce, tomato, cheese, gherkins, fried onion, sriracha mayo", img:"img/burger-studio.jpg"},
+  {n:"Chicken Fillet Burger", p:4.99, d:"Marinated chicken fillet, coated and deep fried, fresh lettuce, sauce and cheese", img:"img/burger-bougie.jpg"},
+  {n:"Peri Peri Chicken Burger", p:5.49, d:"Lettuce, tomato, cheese, gherkins, fried onion, sriracha mayo"},
   {n:"Chicken Classic", p:4.99, d:"Fried crispy chicken, lettuce, tomato, cheese, mayo, gherkins, sweet chilli"},
   {n:"Chicken Steak", p:4.49, d:"Mayo, lettuce, cheese, ketchup"},
   {n:"Cheese Burger", p:5.49, d:"Quarter pounder beef burger · Half pounder £6.99", img:"img/burger-studio.jpg", choices:[{n:"Quarter Pounder", d:0}, {n:"Half Pounder", d:1.50}]}
@@ -593,19 +608,19 @@ var MENU = [
   {n:"5 Strip", p:7.99, d:"With chips and drink", img:"img/strips.jpg"},
   {n:"3 Strip", p:5.99, d:"With chips and drink", img:"img/strips.jpg"}
 ]},
-{id:"wraps", name:"Wraps", img:"img/wrap.jpg", sub:"All wraps come with salad · Garlic Mayo, Chilli or Mix Salad", items:[
-  {n:"Flaming Flavors Lamb or Chicken Wrap", p:9.49, d:"", img:"img/wrap.jpg"},
-  {n:"Lamb or Chicken Doner Wrap", p:7.49, d:"Regular — large £9.49", img:"img/wrap.jpg", choices:[{n:"Regular", d:0}, {n:"Large", d:2.00}]},
+{id:"wraps", name:"Wraps", img:"img/wrap-food.jpg", sub:"All wraps come with salad · Garlic Mayo, Chilli or Mix Salad", items:[
+  {n:"Flaming Flavors Lamb or Chicken Wrap", p:9.49, d:"", img:"img/wrap-food.jpg"},
+  {n:"Lamb or Chicken Doner Wrap", p:7.49, d:"Regular — large £9.49", img:"img/wrap-food.jpg", choices:[{n:"Regular", d:0}, {n:"Large", d:2.00}]},
   {n:"Chicken Strip Wrap", p:5.49, d:""},
   {n:"Chicken Peri Peri Wrap", p:5.99, d:""}
 ]},
 {id:"kebabs", name:"Kebabs", img:"img/kebab-plate.jpg", sub:"", items:[
   {n:"Chicken Doner with Chips", p:8.99, d:""},
   {n:"Chicken Doner with Rice and Salad", p:8.99, d:""},
-  {n:"Chicken Doner in Sandwich", p:7.49, d:"Pitha bread"},
+  {n:"Chicken Doner in Sandwich", p:7.49, d:"Pitta bread"},
   {n:"Lamb Doner with Chips", p:8.99, d:""},
   {n:"Lamb Doner with Rice", p:8.99, d:""},
-  {n:"Lamb Doner in Sandwich", p:7.49, d:"Pitha bread"},
+  {n:"Lamb Doner in Sandwich", p:7.49, d:"Pitta bread"},
   {n:"Flaming Flavor's Chicken Doner with Chips", p:10.49, d:""},
   {n:"Flaming Flavor's Lamb Doner with Chips", p:10.49, d:""}
 ]},
@@ -639,22 +654,22 @@ var MENU = [
   {n:"Rice", p:3.49, d:""}
 ]},
 {id:"breakfast", name:"Breakfast", img:"img/breakfast-plate.jpg", sub:"", items:[
-  {n:"Chana Dal", p:4.99, d:"& two paratha & water", img:"img/breakfast-plate.jpg"},
-  {n:"Two Dal Puri", p:3.49, d:"", img:"img/breakfast-close.jpg"},
+  {n:"Chana Dal", p:4.99, d:"& two paratha & water"},
+  {n:"Two Dal Puri", p:3.49, d:""},
   {n:"Samosa (1)", p:1.99, d:"Chicken and veggie"}
 ]},
 {id:"shakes", name:"Milkshakes", img:"img/shake-biscoff.jpg", sub:"Thick, hand-spun shakes", shakebar:1, items:[
-  {n:"Oreo Shake", p:4.99, d:"", img:"img/shake-top.jpg"},
+  {n:"Oreo Shake", p:4.99, d:"", img:"img/shakes-oreo.jpg"},
   {n:"Biscoff Shake", p:4.99, d:"", img:"img/shake-biscoff.jpg"},
   {n:"Snickers Shake", p:4.99, d:"", img:"img/shakes-pair.jpg"},
   {n:"Strawberry Shake", p:4.99, d:"", img:"img/shake-top.jpg"},
   {n:"Kinder Bueno Black Shake", p:4.99, d:"", img:"img/shakes-pair.jpg"},
-  {n:"Kinder Bueno White Shake", p:4.99, d:"", img:"img/shakes-pair.jpg"}
+  {n:"Kinder Bueno White Shake", p:4.99, d:"", img:"img/shakes-white.jpg"}
 ]},
 {id:"drinks", name:"Drinks", img:"img/diet-coke.jpg", sub:"", items:[
   {n:"Coke", p:1.50, d:""},
-  {n:"Diet Coke", p:1.50, d:"", img:"img/diet-coke.jpg"},
-  {n:"7up", p:1.20, d:"", img:"img/7up.jpg"},
+  {n:"Diet Coke", p:1.50, d:""},
+  {n:"7up", p:1.20, d:""},
   {n:"Tango", p:1.20, d:""},
   {n:"Water", p:1.20, d:""},
   {n:"Strawberry Drink", p:1.50, d:""}
@@ -677,14 +692,14 @@ var MENU = [
 var SIGNATURES = [
   {n:"Whole Peri Peri Chicken", p:12.99, img:"img/hero-grill.jpg", tag:"Flame-grilled", cat:"peri"},
   {n:"Bougie Loaded", p:8.99, img:"img/burger-bougie.jpg", tag:"Most loaded", cat:"special"},
-  {n:"6 Peri Peri Wings", p:4.49, img:"img/chicken-fries-box.jpg", tag:"House wings", cat:"peri"},
-  {n:"Flaming Flavors Lamb or Chicken Wrap", p:9.49, img:"img/wrap.jpg", tag:"Shop favourite", cat:"wraps"},
+  {n:"6 Peri Peri Wings", p:4.49, img:"img/wings-plate.jpg", tag:"House wings", cat:"peri"},
+  {n:"Flaming Flavors Lamb or Chicken Wrap", p:9.49, img:"img/wrap-food.jpg", tag:"Shop favourite", cat:"wraps"},
   {n:"Biscoff Shake", p:4.99, img:"img/shake-biscoff.jpg", tag:"Thick shake", cat:"shakes"}
 ];
 
 var FYM = [
   {n:"Biscoff Shake", p:4.99, img:"img/shake-biscoff.jpg"},
-  {n:"6 Peri Peri Wings", p:4.49, img:"img/chicken-fries-box.jpg"},
+  {n:"6 Peri Peri Wings", p:4.49, img:"img/wings-plate.jpg"},
   {n:"Strawberry Shake", p:4.99, img:"img/shake-top.jpg"}
 ];
 
@@ -797,6 +812,11 @@ SIGNATURES.forEach(function(s){
       ev.stopPropagation(); handleAdd(s.n);
     });
     card.addEventListener("click", function(){ handleAdd(s.n); });
+  } else {
+    var simg = card.querySelector(".ph img");
+    if(simg) simg.addEventListener("click", function(ev){
+      ev.stopPropagation(); openLightbox(s.img);
+    });
   }
   shelfEl.appendChild(card);
 });
@@ -865,9 +885,21 @@ menuEl.addEventListener("click", function(ev){
     return;
   }
   var row = ev.target.closest(".row");
+  var rowPh = ev.target.closest(".row .ph img");
+  if(rowPh && row && row.dataset.row){
+    var rrec = INDEX[row.dataset.row];
+    if(rrec && !hasOptions(rrec.cat)){ openLightbox(rowPh.getAttribute("src")); return; }
+  }
   if(row && row.dataset.row){
     var rec = INDEX[row.dataset.row];
     if(rec && hasOptions(rec.cat)) openCustomizer(row.dataset.row, null);
+    return;
+  }
+  var shakePh = ev.target.closest(".shake-card .ph");
+  if(shakePh){
+    var sImg = shakePh.querySelector("img");
+    if(sImg) openLightbox(sImg.getAttribute("src"));
+    return;
   }
 });
 
@@ -991,6 +1023,8 @@ lightboxEl.addEventListener("click", closeLightbox);
 document.querySelectorAll(".shop-grid img").forEach(function(im){
   im.addEventListener("click", function(){ openLightbox(im.getAttribute("src")); });
 });
+var heroImg = document.querySelector(".hero img.bg");
+if(heroImg) heroImg.addEventListener("click", function(){ openLightbox(heroImg.getAttribute("src")); });
 
 /* ================= CUSTOMIZER ================= */
 var cz = null; /* working config */
@@ -1160,14 +1194,24 @@ function wireCustomizer(){
   });
   document.getElementById("czAdd").addEventListener("click", function(){
     var wasEdit = !!cz.editKey;
+    var editIdx = -1;
     if(cz.editKey){
       for(var i = 0; i < cart.length; i++){
-        if(cart[i].key === cz.editKey){ cart.splice(i, 1); break; }
+        if(cart[i].key === cz.editKey){ editIdx = i; cart.splice(i, 1); break; }
       }
     }
-    addToCart({name:cz.name, base:cz.base, spice:cz.spice, meal:cz.meal,
+    var nl = makeLine({name:cz.name, base:cz.base, spice:cz.spice, meal:cz.meal,
       drink:cz.meal ? cz.drink : null, sauce:cz.sauce, choice:cz.choice,
-      choiceDelta:cz.choiceDelta, addons:cz.addons, qty:cz.qty});
+      choiceDelta:cz.choiceDelta, addons:cz.addons.slice(), qty:cz.qty});
+    var merged = false;
+    for(var j = 0; j < cart.length; j++){
+      if(cart[j].key === nl.key){ cart[j].qty += nl.qty; merged = true; break; }
+    }
+    if(!merged){
+      if(editIdx >= 0) cart.splice(Math.min(editIdx, cart.length), 0, nl);
+      else cart.push(nl);
+    }
+    refreshCartUI();
     cz = null;
     closeSheet();
     bumpCartBar();
@@ -1200,7 +1244,7 @@ function openCart(){
 
   html += '<div class="fym"><div class="opt-label" style="margin-top:16px">Finish your meal</div><div class="rail2">';
   FYM.forEach(function(f){
-    html += '<div class="fym-card"><img loading="lazy" src="' + f.img + '" alt="' + esc(f.n) + '">' +
+    html += '<div class="fym-card" data-fymcard="' + esc(f.n) + '"><img loading="lazy" src="' + f.img + '" alt="' + esc(f.n) + '">' +
       '<button class="add-btn" type="button" data-fym="' + esc(f.n) + '">+</button>' +
       '<div class="b"><div class="n">' + esc(f.n) + '</div><div class="p">' + fmt(f.p) + "</div></div></div>";
   });
@@ -1212,6 +1256,7 @@ function openCart(){
     '<div class="tot-row"><span>' + (mode === "collection" ? "Collection" : "Delivery") + '</span><span class="v">Free</span></div>' +
     '<div class="tot-row grand"><span>Total</span><span class="v">' + fmt(total) + "</span></div></div>";
   if(total >= 20) html += '<div class="free-note">Free drink included — direct orders over £20 get a canned drink on us, added to your order.</div>';
+  else html += '<div class="free-note nudge">Add ' + fmt(20 - total) + ' more for a free drink on us.</div>';
 
   var foot = '<button class="add-order" type="button" id="goCheckout"><span>Go to Checkout</span><span class="p">' + fmt(total) + "</span></button>";
   openSheet(html, foot);
@@ -1231,17 +1276,24 @@ function openCart(){
       openCart();
     });
   });
+  function fymAdd(name){
+    var rec = INDEX[name];
+    if(!rec) return;
+    if(hasOptions(rec.cat)){
+      czReturnToCart = true;
+      openCustomizer(name, null);
+      return;
+    }
+    addToCart({name:name, base:rec.item.p, spice:null, meal:false, drink:null, sauce:null, addons:[], qty:1});
+    openCart();
+  }
   sheetScroll.querySelectorAll("[data-fym]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var name = b.dataset.fym, rec = INDEX[name];
-      if(!rec) return;
-      if(hasOptions(rec.cat)){
-        czReturnToCart = true;
-        openCustomizer(name, null);
-        return;
-      }
-      addToCart({name:name, base:rec.item.p, spice:null, meal:false, drink:null, sauce:null, addons:[], qty:1});
-      openCart();
+    b.addEventListener("click", function(){ fymAdd(b.dataset.fym); });
+  });
+  sheetScroll.querySelectorAll("[data-fymcard]").forEach(function(card){
+    card.addEventListener("click", function(ev){
+      if(ev.target.closest("[data-fym]")) return;
+      fymAdd(card.dataset.fymcard);
     });
   });
   document.getElementById("goCheckout").addEventListener("click", openCheckout);
