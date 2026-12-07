@@ -202,6 +202,12 @@ html,body{overflow-x:hidden}
 .shake-card .nm{font-weight:600;font-size:13.5px;line-height:1.2}
 .shake-card .pr{font-weight:700;font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}
 .shake-card .add-btn{box-shadow:0 0 0 2px rgba(12,12,14,0.65)}
+.shake-card [data-ctl]{flex:none;display:flex}
+.shake-card .stepper{padding:2px}
+.shake-card .stepper button{width:24px;height:24px;font-size:15px}
+.shake-card .stepper .q{min-width:15px;font-size:12.5px}
+.sig-card .sig-ctl{position:absolute;right:10px;bottom:10px;z-index:2;display:flex}
+.sig-card .sig-ctl .add-btn{position:relative;right:auto;bottom:auto;box-shadow:0 0 0 2px var(--surface1)}
 /* ---------- Shop block ---------- */
 .shop{padding:26px 18px 8px}
 .shop h2{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:24px;letter-spacing:0.03em;margin-bottom:12px;padding:0}
@@ -420,7 +426,7 @@ footer.site .slogan{font-family:'Barlow Condensed',sans-serif;font-size:16px;let
 
   <!-- Hero -->
   <section class="hero">
-    <img class="bg" src="img/hero-grill.jpg" alt="Peri peri chicken flame-grilling">
+    <img class="bg" src="img/peri-charred.jpg" alt="Peri peri chicken flame-grilling">
     <div class="scrim"></div>
     <div class="content">
       <div class="kicker">Peri Peri · Burgers · Shakes</div>
@@ -603,8 +609,8 @@ var MENU = [
   {n:"Oreo Shake", p:4.99, d:"", img:"img/shake-top.jpg"},
   {n:"Biscoff Shake", p:4.99, d:"", img:"img/shake-biscoff.jpg"},
   {n:"Snickers Shake", p:4.99, d:"", img:"img/shakes-pair.jpg"},
-  {n:"Strawberry Shake", p:4.99, d:"", img:"img/shake-strawberry.jpg"},
-  {n:"Kinder Bueno Black Shake", p:4.99, d:"", img:"img/shake-top.jpg"},
+  {n:"Strawberry Shake", p:4.99, d:"", img:"img/shake-top.jpg"},
+  {n:"Kinder Bueno Black Shake", p:4.99, d:"", img:"img/shakes-pair.jpg"},
   {n:"Kinder Bueno White Shake", p:4.99, d:"", img:"img/shakes-pair.jpg"}
 ]},
 {id:"drinks", name:"Drinks", img:"img/diet-coke.jpg", sub:"", items:[
@@ -631,7 +637,7 @@ var MENU = [
 ];
 
 var SIGNATURES = [
-  {n:"Whole Peri Peri Chicken", p:12.99, img:"img/peri-charred.jpg", tag:"Flame-grilled", cat:"peri"},
+  {n:"Whole Peri Peri Chicken", p:12.99, img:"img/hero-grill.jpg", tag:"Flame-grilled", cat:"peri"},
   {n:"Bougie Loaded", p:8.99, img:"img/burger-bougie.jpg", tag:"Most loaded", cat:"special"},
   {n:"6 Peri Peri Wings", p:4.49, img:"img/chicken-fries-box.jpg", tag:"House wings", cat:"peri"},
   {n:"Flaming Flavors Lamb or Chicken Wrap", p:9.49, img:"img/wrap.jpg", tag:"Shop favourite", cat:"wraps"},
@@ -641,7 +647,7 @@ var SIGNATURES = [
 var FYM = [
   {n:"Biscoff Shake", p:4.99, img:"img/shake-biscoff.jpg"},
   {n:"6 Peri Peri Wings", p:4.49, img:"img/chicken-fries-box.jpg"},
-  {n:"Strawberry Shake", p:4.99, img:"img/shake-strawberry.jpg"}
+  {n:"Strawberry Shake", p:4.99, img:"img/shake-top.jpg"}
 ];
 
 /* item index: name -> {item, cat} */
@@ -737,18 +743,33 @@ var shelfEl = document.getElementById("shelf");
 SIGNATURES.forEach(function(s){
   var card = document.createElement("div");
   card.className = "sig-card";
+  var ctl = hasOptions(s.cat)
+    ? '<button class="add-btn" type="button" aria-label="Add ' + esc(s.n) + '">+' +
+      '<span class="count-badge" data-badge="' + esc(s.n) + '"></span></button>'
+    : '<span class="sig-ctl" data-ctl="' + esc(s.n) + '"></span>';
   card.innerHTML =
     '<div class="ph"><img src="' + s.img + '" alt="' + esc(s.n) + '">' +
     '<span class="tag">' + esc(s.tag) + '</span></div>' +
     '<div class="body"><div class="nm">' + esc(s.n) + '</div>' +
-    '<div class="pr">' + fmt(s.p) + '</div></div>' +
-    '<button class="add-btn" type="button" aria-label="Add ' + esc(s.n) + '">+' +
-    '<span class="count-badge" data-badge="' + esc(s.n) + '"></span></button>';
-  card.querySelector(".add-btn").addEventListener("click", function(ev){
-    ev.stopPropagation(); handleAdd(s.n);
-  });
-  card.addEventListener("click", function(){ handleAdd(s.n); });
+    '<div class="pr">' + fmt(s.p) + '</div></div>' + ctl;
+  if(hasOptions(s.cat)){
+    card.querySelector(".add-btn").addEventListener("click", function(ev){
+      ev.stopPropagation(); handleAdd(s.n);
+    });
+    card.addEventListener("click", function(){ handleAdd(s.n); });
+  }
   shelfEl.appendChild(card);
+});
+
+shelfEl.addEventListener("click", function(ev){
+  var stepBtn = ev.target.closest("[data-step]");
+  if(stepBtn){
+    ev.stopPropagation();
+    stepPlain(stepBtn.dataset.step, parseInt(stepBtn.dataset.dir, 10));
+    return;
+  }
+  var addBtn = ev.target.closest("[data-add]");
+  if(addBtn){ ev.stopPropagation(); handleAdd(addBtn.dataset.add); }
 });
 
 function controlHTML(name, cat){
@@ -770,8 +791,7 @@ MENU.forEach(function(c){
       rail += '<div class="shake-card"><div class="ph"><img src="' + it.img + '" alt="' + esc(it.n) + '"></div>' +
         '<div class="foot"><div class="tx"><div class="nm">' + esc(it.n.replace(/ Shake$/, "")) + ' Shake</div>' +
         '<div class="pr">' + fmt(it.p) + '</div></div>' +
-        '<button class="add-btn" type="button" data-add="' + esc(it.n) + '" aria-label="Add ' + esc(it.n) + '">+' +
-        '<span class="count-badge" data-badge="' + esc(it.n) + '"></span></button></div></div>';
+        '<span data-ctl="' + esc(it.n) + '"></span></div></div>';
     });
     rail += "</div>";
     sec.innerHTML = head + rail;
